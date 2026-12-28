@@ -1,5 +1,7 @@
 # SoftBlue
 
+[![CI: self-hosted](https://img.shields.io/badge/CI-self--hosted-2563eb)](#tests)
+
 Multi-modal MF (multi-frequency) "bluebox" tone generator with **CLI**, **TUI**,
 and an installable, offline-capable **web app (PWA)**. Built for PhreakMe CTF /
 ProjectMF lab prep.
@@ -132,6 +134,11 @@ Optional `~/.softblue/config.yaml` (see [docs/usage.md](docs/usage.md)). Set
 
 ## Tests
 
+A private, self-hosted runner tests direct pushes to `main` by the repository
+owner. To run the same suite locally, install the development dependencies
+and the HTTP client used by the web tests.
+
 ```bash
-pip install -e ".[dev]" && pytest
+python -m pip install -e ".[dev]" httpx
+python -m pytest -q -ra
 ```
